@@ -16,7 +16,7 @@ export default function VerifiedEmail() {
 
         {/* Image */}
         <img
-          src="/images/landpage.svg"
+          src="/images/dashboard.svg"
           alt="Dashboard"
           className="w-3/5 sm:w-2/5 mb-6"
         />

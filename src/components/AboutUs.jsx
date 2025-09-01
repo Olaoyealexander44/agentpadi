@@ -63,8 +63,8 @@ export default function AboutUs() {
       </div>
 
       {/* Team Section */}
-      <section className="min-h-screen bg-[#f8faff] flex flex-col items-center justify-center py-12 px-4">
-        <h1 className="text-3xl md:text-4xl font-bold text-center text-[#001119] mb-1">
+      <section className="min-h-screen bg-[#f8faff] flex flex-col items-center justify-center py-18 px-10">
+        <h1 className="text-3xl md:text-4xl font-bold text-center text-[#001119] mb-20 mt-40">
           Meet the Team
         </h1>
 
