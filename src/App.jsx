@@ -16,6 +16,7 @@ import VerifyEmail from "./components/verifyemail";
 import AboutUs from "./components/AboutUs";
 import SearchError from "./components/Searcherror";
 import ProfileDashboard from "./components/profile";
+import SecuritySettings from "./components/Securitypage";
 export default function App() {
   return (
     <Routes>
@@ -40,6 +41,7 @@ export default function App() {
       <Route path="/resetpassword3" element={<ResetPassword3 />} />
       <Route path="/verifymail" element={<VerifyEmail />} />
       <Route path="/profile" element={<ProfileDashboard />} />
+      <Route path="/securitysettings" element={<SecuritySettings />} />
       <Route path="/aboutus" element={
         <div>
           <AboutUs />
