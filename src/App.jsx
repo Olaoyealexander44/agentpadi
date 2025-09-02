@@ -14,6 +14,8 @@ import ResetPassword from "./components/ResetPassword2";
 import ResetPassword3 from "./components/resetpassword3";
 import VerifyEmail from "./components/verifyemail";
 import AboutUs from "./components/AboutUs";
+import SearchError from "./components/Searcherror";
+import ProfileDashboard from "./components/profile";
 export default function App() {
   return (
     <Routes>
@@ -34,15 +36,27 @@ export default function App() {
       <Route path="/OTPDisplay" element={<OtpDisplay />} />
       <Route path="/Dashboard" element={<Dashboardreturn />} />
       <Route path="/passwordreset" element={<PasswordResetSuccess />} />
-      <Route path="/resetpassword" element={<ResetPassword/>} />
-      <Route path="/resetpassword3" element={<ResetPassword3/>} />
-      <Route path="/verifymail" element={<VerifyEmail/>} />
+      <Route path="/resetpassword" element={<ResetPassword />} />
+      <Route path="/resetpassword3" element={<ResetPassword3 />} />
+      <Route path="/verifymail" element={<VerifyEmail />} />
+      <Route path="/profile" element={<ProfileDashboard />} />
       <Route path="/aboutus" element={
         <div>
           <AboutUs />
           <Footer />
         </div>
       } />
+      <Route path="/searcherror" element={
+        <div>
+          <Header />
+          <LandingPageImg />
+          <Banner />
+          <SearchNav />
+          <SearchError />
+          <Footer />
+        </div>
+      } />
+
     </Routes>
   );
 }
