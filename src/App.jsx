@@ -17,6 +17,11 @@ import AboutUs from "./components/AboutUs";
 import SearchError from "./components/Searcherror";
 import ProfileDashboard from "./components/profile";
 import SecuritySettings from "./components/Securitypage";
+import ListProperty from "./components/ListProperty";
+import StatisticsOverview from "./components/StatisticsReview";
+import ListPage from "./components/listpage";
+import PropertyForm from "./components/properlisting";
+
 export default function App() {
   return (
     <Routes>
@@ -42,6 +47,20 @@ export default function App() {
       <Route path="/verifymail" element={<VerifyEmail />} />
       <Route path="/profile" element={<ProfileDashboard />} />
       <Route path="/securitysettings" element={<SecuritySettings />} />
+      <Route path="/propertylisting" element={<PropertyForm />} />
+      <Route path="/listpage" element={
+        <div>
+          <ListPage />
+          < Footer />
+        </div>
+      } />
+      <Route path="/listproperty" element={
+        <div>
+          <Header />
+          <ListProperty />
+          <Footer />
+        </div>
+      } />
       <Route path="/aboutus" element={
         <div>
           <AboutUs />
@@ -58,6 +77,7 @@ export default function App() {
           <Footer />
         </div>
       } />
+      <Route path="/statisticsoverview" element={<StatisticsOverview />} />
 
     </Routes>
   );
