@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 export default function ListProperty() {
     return (
@@ -19,9 +20,9 @@ export default function ListProperty() {
                         List your home for rent effortlessly and connect with potential
                         tenants. Start now!
                     </h2>
-                    <button className="bg-[#5BC24D] text-white font-bold py-3 px-6 rounded-lg transition hover:bg-[#49A83D]">
+                    <Link to="/propertylisting" className="bg-[#5BC24D] text-white font-bold py-3 px-6 rounded-lg transition hover:bg-[#49A83D]">
                         List your property
-                    </button>
+                    </Link>
                 </div>
 
                 {/* Card 2 */}
@@ -35,9 +36,9 @@ export default function ListProperty() {
                         List your home for rent effortlessly and connect with potential
                         tenants. Start now!
                     </h2>
-                    <button className="bg-[#5BC24D] text-white font-bold py-3 px-6 rounded-lg transition hover:bg-[#49A83D]">
+                    <Link to="/propertylisting" className="bg-[#5BC24D] text-white font-bold py-3 px-6 rounded-lg transition hover:bg-[#49A83D]">
                         List your property
-                    </button>
+                    </Link>
                 </div>
             </div>
         </div>

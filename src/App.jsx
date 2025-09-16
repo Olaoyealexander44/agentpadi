@@ -21,6 +21,9 @@ import ListProperty from "./components/ListProperty";
 import StatisticsOverview from "./components/StatisticsReview";
 import ListPage from "./components/listpage";
 import PropertyForm from "./components/properlisting";
+import SavedHousesDashboard from "./components/clientdashboard";
+import AdminDashboard from "./components/admindashboard";
+import CreateAccount from "./components/signup";
 
 export default function App() {
   return (
@@ -38,6 +41,7 @@ export default function App() {
       } />
 
       <Route path="/signIn" element={<SignIn />} />
+      <Route path="/signup" element={<CreateAccount />} />
       <Route path="/OTP" element={<OtpInput />} />
       <Route path="/OTPDisplay" element={<OtpDisplay />} />
       <Route path="/Dashboard" element={<Dashboardreturn />} />
@@ -48,6 +52,8 @@ export default function App() {
       <Route path="/profile" element={<ProfileDashboard />} />
       <Route path="/securitysettings" element={<SecuritySettings />} />
       <Route path="/propertylisting" element={<PropertyForm />} />
+      <Route path="/clientdashboard" element={<SavedHousesDashboard />} />
+      <Route path="/admindashboard" element={<AdminDashboard />} />
       <Route path="/listpage" element={
         <div>
           <ListPage />

@@ -1,6 +1,62 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
+import { useLocation, Link } from "react-router-dom";
+import "./listpage.css";
 
 export default function ListPage() {
+    const locationHook = useLocation();
+    const submitted = locationHook.state || {};
+    
+    // State for managing multiple listings with localStorage persistence
+    const [listings, setListings] = useState(() => {
+        const savedListings = localStorage.getItem('propertyListings');
+        return savedListings ? JSON.parse(savedListings) : [];
+    });
+    const [expandedItems, setExpandedItems] = useState({});
+    
+    // Add new listing when navigating from property form
+    useEffect(() => {
+        if (submitted && Object.keys(submitted).length > 0) {
+            setListings(prev => {
+                // Check if this listing is already in the array to avoid duplicates
+                const isDuplicate = prev.some(listing => 
+                    listing.title === submitted.title && 
+                    listing.location === submitted.location
+                );
+                
+                if (!isDuplicate) {
+                    const newListings = [...prev, submitted];
+                    // Save to localStorage for persistence
+                    localStorage.setItem('propertyListings', JSON.stringify(newListings));
+                    return newListings;
+                }
+                return prev;
+            });
+        }
+    }, [submitted, listings]); // Fixed dependency array
+    
+    // Function to delete a listing
+    const deleteListing = (index) => {
+        setListings(prev => {
+            const newListings = prev.filter((_, i) => i !== index);
+            // Update localStorage
+            localStorage.setItem('propertyListings', JSON.stringify(newListings));
+            return newListings;
+        });
+        // Also remove from expanded items if it exists
+        if (expandedItems[index]) {
+            const newExpandedItems = {...expandedItems};
+            delete newExpandedItems[index];
+            setExpandedItems(newExpandedItems);
+        }
+    };
+    
+    const toggleExpand = (index) => {
+        setExpandedItems(prev => ({
+            ...prev,
+            [index]: !prev[index]
+        }));
+    };
+
     return (
         <div className="min-h-screen bg-gradient-to-br from-[#5DC64F] to-[#4DAA57] text-[#001119] font-sans">
             {/* HEADER */}
@@ -15,14 +71,14 @@ export default function ListPage() {
                     Statistics Overview
                 </h1>
                 <p className="text-lg font-light opacity-90">
-                    Get insights into your properties’ performance and activity
+                    Get insights into your properties' performance and activity
                 </p>
             </section>
 
             {/* STATISTICS CARDS */}
             <div className="flex flex-wrap gap-5 p-5 justify-center">
                 {[
-                    { icon: "lucidehome.svg", title: "Total Listing", text: "0 active listings" },
+                    { icon: "lucidehome.svg", title: "Total Listing", text: `${listings.length} active listings` },
                     { icon: "view.svg", title: "Monthly Views", text: "0 views this month" },
                     { icon: "timeactive.svg", title: "Total Active Days", text: "0 active days" }
                 ].map((item, idx) => (
@@ -41,54 +97,147 @@ export default function ListPage() {
 
             {/* PORTFOLIO LISTINGS */}
             <div className="flex flex-col gap-12 p-5">
-                {[1, 2, 3].map((_, idx) => (
-                    <div
-                        key={idx}
-                        className="relative max-w-4xl mx-auto bg-white rounded-2xl p-6 shadow-xl flex flex-col gap-4"
-                    >
-                        {/* Delete Button */}
-                        <div className="absolute -top-10 right-0 flex items-center gap-2 text-red-600 bg-white/90 backdrop-blur px-3 py-2 rounded-xl shadow-md text-sm cursor-pointer hover:-translate-y-1 transition">
-                            <img src="/images/deletebin.svg" alt="Delete" className="w-4 h-4" />
-                            <p>Delete Listing</p>
-                        </div>
+                {listings.length > 0 ? (
+                    listings.map((listing, idx) => (
+                        <div
+                            key={idx}
+                            className="relative max-w-4xl mx-auto bg-white rounded-2xl p-6 shadow-xl flex flex-col gap-4"
+                        >
+                            {/* Delete Button */}
+                            <button 
+                                onClick={() => deleteListing(idx)}
+                                className="absolute -top-10 right-0 flex items-center gap-2 text-red-600 bg-white/90 backdrop-blur px-3 py-2 rounded-xl shadow-md text-sm cursor-pointer hover:-translate-y-1 transition"
+                                aria-label="Delete listing"
+                            >
+                                <img src="/images/deletebin.svg" alt="Delete" className="w-4 h-4" />
+                                <p>Delete Listing</p>
+                            </button>
 
-                        {/* Two-column layout */}
-                        <div className="flex flex-col md:flex-row gap-5">
-                            {/* Left image */}
-                            <img
-                                src="/images/images1.svg"
-                                alt="Property"
-                                className="w-full md:w-1/2 h-64 md:h-72 object-cover rounded-xl shadow"
-                            />
+                            {/* Two-column layout */}
+                            <div className="flex flex-col md:flex-row gap-5">
+                                {/* Left image */}
+                                <img
+                                    src="/images/images1.svg"
+                                    alt="Property"
+                                    className="w-full md:w-1/2 h-64 md:h-72 object-cover rounded-xl shadow"
+                                />
 
-                            {/* Right content */}
-                            <div className="flex-1 flex flex-col justify-between gap-4">
-                                <div>
-                                    <p className="bg-gradient-to-r from-green-600 to-green-500 text-white text-center rounded-lg py-2 px-4 text-sm font-semibold shadow-md md:self-end w-full md:w-40">
-                                        Active
-                                    </p>
-                                    <p className="text-2xl font-bold text-gray-800 leading-snug mt-2">
-                                        4-Bedroom Semi-Detached Duplex
-                                    </p>
-                                    <p className="underline text-gray-600 mt-1">Lekki, Lagos</p>
-                                </div>
+                                {/* Right content */}
+                                <div className="flex-1 flex flex-col justify-between gap-4">
+                                    <div>
+                                        <p className="bg-gradient-to-r from-green-600 to-green-500 text-white text-center rounded-lg py-2 px-4 text-sm font-semibold shadow-md md:self-end w-full md:w-40">
+                                            Active
+                                        </p>
+                                        <p className="text-2xl font-bold text-gray-800 leading-snug mt-2">
+                                            {listing.title || "4-Bedroom Semi-Detached Duplex"}
+                                        </p>
+                                        <p className="underline text-gray-600 mt-1">{listing.location || "Lekki, Lagos"}</p>
+                                    </div>
 
-                                <div className="border-t border-gray-300 pt-3 text-sm text-gray-700 space-y-2">
-                                    <p>
-                                        Situated in the prestigious Lekki County Homes, this home offers a perfect blend of comfort, style, and security.
-                                    </p>
-                                    <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
-                                        <p className="text-lg font-extrabold">₦850,000,000</p>
-                                        <p className="text-gray-600">Includes taxes | Agency Fee: 5%</p>
-                                        <button className="bg-[#001119] text-white rounded-md py-2 px-4 text-sm hover:bg-black transition">
-                                            Edit
-                                        </button>
+                                    <div className="border-t border-gray-300 pt-3 text-sm text-gray-700 space-y-3">
+                                        <p>
+                                            {listing.description ||
+                                                "Situated in the prestigious Lekki County Homes, this home offers a perfect blend of comfort, style, and security."}
+                                        </p>
+
+                                        {/* Property Details with icons */}
+                                        <div className="flex flex-wrap items-center justify-between gap-4">
+                                            <div className="flex gap-6 text-gray-700 text-sm">
+                                                <p className="flex items-center gap-2">
+                                                    <img src="/images/bath.svg" alt="Bathrooms" className="w-5 h-5" />
+                                                    <span>{listing.bathrooms || "N/A"} Bathrooms</span>
+                                                </p>
+                                                <p className="flex items-center gap-2">
+                                                    <img src="/images/toilet.svg" alt="Toilets" className="w-5 h-5" />
+                                                    <span>{listing.toilets || "N/A"} Toilets</span>
+                                                </p>
+                                                <p className="flex items-center gap-2">
+                                                    <img src="/images/car.svg" alt="Parking" className="w-5 h-5" />
+                                                    <span>{listing.parking || "N/A"} Parking</span>
+                                                </p>
+                                            </div>
+
+                                            {/* Price positioned well */}
+                                            <p className="text-lg font-extrabold text-gray-900 whitespace-nowrap">
+                                                {listing.price ? `₦${listing.price}` : "₦850,000,000"}
+                                            </p>
+                                        </div>
+
+                                        {/* Buttons */}
+                                        <div className="flex flex-col sm:flex-row gap-2 justify-between">
+                                            <button className="bg-[#001119] text-white rounded-md py-2 px-4 text-sm hover:bg-black transition w-full sm:w-auto">
+                                                Edit
+                                            </button>
+                                            <button 
+                                                onClick={() => toggleExpand(idx)}
+                                                className="bg-green-600 text-white rounded-md py-2 px-4 text-sm hover:bg-green-700 transition w-full sm:w-auto flex items-center justify-center gap-2"
+                                            >
+                                                {expandedItems[idx] ? 'Show Less' : 'See More'}
+                                                <svg 
+                                                    xmlns="http://www.w3.org/2000/svg" 
+                                                    width="16" 
+                                                    height="16" 
+                                                    fill="currentColor" 
+                                                    className={`transition-transform ${expandedItems[idx] ? 'rotate-180' : ''}`}
+                                                    viewBox="0 0 16 16"
+                                                >
+                                                    <path d="M8 4a.5.5 0 0 1 .5.5v5.793l2.146-2.147a.5.5 0 0 1 .708.708l-3 3a.5.5 0 0 1-.708 0l-3-3a.5.5 0 1 1 .708-.708L7.5 10.293V4.5A.5.5 0 0 1 8 4z"/>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                        
+                                        {/* Expanded Details */}
+                                        {expandedItems[idx] && (
+                                            <div className="mt-4 p-4 bg-gray-50 rounded-lg border border-gray-200 animate-fadeIn">
+                                                <h3 className="font-bold text-gray-800 mb-2">Additional Property Details</h3>
+                                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                                                    <p><span className="font-semibold">Property Type:</span> {listing.type || "Semi-Detached Duplex"}</p>
+                                                    <p><span className="font-semibold">Year Built:</span> 2022</p>
+                                                    <p><span className="font-semibold">Total Area:</span> 250 sqm</p>
+                                                    <p><span className="font-semibold">Furnishing:</span> Partially Furnished</p>
+                                                    <p><span className="font-semibold">Available From:</span> Immediate</p>
+                                                    <p><span className="font-semibold">Lease Term:</span> 1 Year</p>
+                                                </div>
+                                                <div className="mt-3">
+                                                    <h4 className="font-semibold mb-1">Amenities:</h4>
+                                                    <div className="flex flex-wrap gap-2">
+                                                        {['Swimming Pool', 'Gym', '24/7 Security', 'Backup Power', 'Air Conditioning'].map((amenity, i) => (
+                                                            <span key={i} className="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">{amenity}</span>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        )}
                                     </div>
                                 </div>
                             </div>
                         </div>
+                    ))
+                ) : (
+                    <div className="text-center py-10 bg-white rounded-xl shadow-md max-w-4xl mx-auto">
+                        <img 
+                            src="/images/listsearch.svg" 
+                            alt="No listings" 
+                            className="w-32 h-32 mx-auto mb-4 opacity-70"
+                        />
+                        <h3 className="text-xl font-semibold text-gray-700 mb-2">No Listings Yet</h3>
+                        <p className="text-gray-500 mb-6">You haven't added any property listings yet.</p>
+                        <p className="text-gray-500 mb-6">Click the button below to add your first listing!</p>
                     </div>
-                ))}
+                )}
+                
+                {/* Add New Listing Button */}
+                <div className="flex justify-center mt-8 mb-4">
+                    <Link 
+                        to="/propertylisting"
+                        className="bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-lg shadow-md flex items-center gap-2 transition-all transform hover:scale-105"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fillRule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clipRule="evenodd" />
+                        </svg>
+                        Add New Listing
+                    </Link>
+                </div>
             </div>
         </div>
     );

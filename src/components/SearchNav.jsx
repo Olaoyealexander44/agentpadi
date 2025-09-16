@@ -15,7 +15,7 @@ export default function SearchNav() {
         </a>
       ))}
 
-      <a href="#search" className="p-2rounded-full text-green-500">
+      <a href="#search" className="p-2 rounded-full text-green-500">
         <img src="/images/Search icon.svg" alt="Search" className="w-6 h-6 bg-white " />
       </a>
     </nav>

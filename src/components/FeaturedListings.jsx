@@ -1,5 +1,6 @@
 // src/components/FeaturedListings.jsx
 import { useRef } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import PropertyCard from "./PropertyCard";
 
 // Import images from src/assets
@@ -63,23 +64,31 @@ export default function FeaturedListings() {
   };
 
   return (
-    <section className="bg-[#001119] text-white py-12 px-4 sm:px-6 mt-8 ">
+    <section className="bg-[#001119] text-white py-12 px-4 sm:px-6 mt-24 sm:mt-32">
       {/* Section Header */}
-      <div className="flex flex-col  sm:flex-row justify-between items-center mb-3 mr-8 gap-4 sm:gap-0">
-        <h1 className="text-2xl sm:text-3xl font-bold m1-8">Featured Listings</h1>
+      <div className="flex flex-col sm:flex-row justify-between items-center mb-8 mr-8 gap-6 sm:gap-0">
+        <div className="flex flex-col sm:flex-row items-center gap-4">
+          <div className="w-1 h-12 bg-gradient-to-b from-[#4DAA57] to-[#2d7a3a] rounded-full"></div>
+          <div>
+            <h1 className="text-3xl sm:text-4xl font-bold text-white mb-2">Featured Listings</h1>
+            <p className="text-gray-300 text-sm sm:text-base">Discover your perfect home from our curated collection</p>
+          </div>
+        </div>
         <div className="flex gap-3">
-          <img
-            src="/images/arrowfunction2.png"
-            alt="left"
-            className="w-6 cursor-pointer"
+          <button
+            aria-label="Scroll left"
+            className="group p-3 rounded-full bg-white/10 hover:bg-white/20 transition-all duration-300 hover:scale-110 shadow-lg hover:shadow-xl"
             onClick={() => scroll("left")}
-          />
-          <img
-            src="/images/arrowfunction1.png"
-            alt="right"
-            className="w-6 cursor-pointer"
+          >
+            <ChevronLeft className="w-6 h-6 text-white group-hover:text-[#4DAA57] transition-colors" />
+          </button>
+          <button
+            aria-label="Scroll right"
+            className="group p-3 rounded-full bg-white/10 hover:bg-white/20 transition-all duration-300 hover:scale-110 shadow-lg hover:shadow-xl"
             onClick={() => scroll("right")}
-          />
+          >
+            <ChevronRight className="w-6 h-6 text-white group-hover:text-[#4DAA57] transition-colors" />
+          </button>
         </div>
       </div>
 
