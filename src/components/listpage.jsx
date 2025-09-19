@@ -1,39 +1,47 @@
 import React, { useState, useEffect } from "react";
-import { useLocation, Link } from "react-router-dom";
+import { useLocation, Link, useNavigate } from "react-router-dom";
 import "./listpage.css";
 
 export default function ListPage() {
     const locationHook = useLocation();
     const submitted = locationHook.state || {};
-    
+    const navigate = useNavigate();
+
     // State for managing multiple listings with localStorage persistence
     const [listings, setListings] = useState(() => {
         const savedListings = localStorage.getItem('propertyListings');
         return savedListings ? JSON.parse(savedListings) : [];
     });
     const [expandedItems, setExpandedItems] = useState({});
-    
+
     // Add new listing when navigating from property form
     useEffect(() => {
         if (submitted && Object.keys(submitted).length > 0) {
             setListings(prev => {
-                // Check if this listing is already in the array to avoid duplicates
-                const isDuplicate = prev.some(listing => 
-                    listing.title === submitted.title && 
-                    listing.location === submitted.location
-                );
-                
-                if (!isDuplicate) {
-                    const newListings = [...prev, submitted];
-                    // Save to localStorage for persistence
+                // If editing, replace at index; else append with duplicate guard
+                if (typeof submitted.editIndex === 'number') {
+                    const replaceIndex = submitted.editIndex;
+                    const newListings = [...prev];
+                    newListings[replaceIndex] = submitted;
                     localStorage.setItem('propertyListings', JSON.stringify(newListings));
                     return newListings;
+                } else {
+                    const isDuplicate = prev.some(listing =>
+                        listing.type === submitted.type &&
+                        listing.location === submitted.location &&
+                        listing.price === submitted.price
+                    );
+                    if (!isDuplicate) {
+                        const newListings = [...prev, submitted];
+                        localStorage.setItem('propertyListings', JSON.stringify(newListings));
+                        return newListings;
+                    }
+                    return prev;
                 }
-                return prev;
             });
         }
-    }, [submitted, listings]); // Fixed dependency array
-    
+    }, [submitted]);
+
     // Function to delete a listing
     const deleteListing = (index) => {
         setListings(prev => {
@@ -44,12 +52,12 @@ export default function ListPage() {
         });
         // Also remove from expanded items if it exists
         if (expandedItems[index]) {
-            const newExpandedItems = {...expandedItems};
+            const newExpandedItems = { ...expandedItems };
             delete newExpandedItems[index];
             setExpandedItems(newExpandedItems);
         }
     };
-    
+
     const toggleExpand = (index) => {
         setExpandedItems(prev => ({
             ...prev,
@@ -104,7 +112,7 @@ export default function ListPage() {
                             className="relative max-w-4xl mx-auto bg-white rounded-2xl p-6 shadow-xl flex flex-col gap-4"
                         >
                             {/* Delete Button */}
-                            <button 
+                            <button
                                 onClick={() => deleteListing(idx)}
                                 className="absolute -top-10 right-0 flex items-center gap-2 text-red-600 bg-white/90 backdrop-blur px-3 py-2 rounded-xl shadow-md text-sm cursor-pointer hover:-translate-y-1 transition"
                                 aria-label="Delete listing"
@@ -117,7 +125,7 @@ export default function ListPage() {
                             <div className="flex flex-col md:flex-row gap-5">
                                 {/* Left image */}
                                 <img
-                                    src="/images/images1.svg"
+                                    src={listing.image || "/images/images1.svg"}
                                     alt="Property"
                                     className="w-full md:w-1/2 h-64 md:h-72 object-cover rounded-xl shadow"
                                 />
@@ -129,7 +137,7 @@ export default function ListPage() {
                                             Active
                                         </p>
                                         <p className="text-2xl font-bold text-gray-800 leading-snug mt-2">
-                                            {listing.title || "4-Bedroom Semi-Detached Duplex"}
+                                            {listing.type || "Semi-Detached Duplex"}
                                         </p>
                                         <p className="underline text-gray-600 mt-1">{listing.location || "Lekki, Lagos"}</p>
                                     </div>
@@ -165,46 +173,62 @@ export default function ListPage() {
 
                                         {/* Buttons */}
                                         <div className="flex flex-col sm:flex-row gap-2 justify-between">
-                                            <button className="bg-[#001119] text-white rounded-md py-2 px-4 text-sm hover:bg-black transition w-full sm:w-auto">
+                                            <button
+                                                onClick={() => navigate('/propertylisting', { state: { ...listing, editIndex: idx } })}
+                                                className="bg-[#001119] text-white rounded-md py-2 px-4 text-sm hover:bg-black transition w-full sm:w-auto">
                                                 Edit
                                             </button>
-                                            <button 
+                                            <button
                                                 onClick={() => toggleExpand(idx)}
                                                 className="bg-green-600 text-white rounded-md py-2 px-4 text-sm hover:bg-green-700 transition w-full sm:w-auto flex items-center justify-center gap-2"
                                             >
                                                 {expandedItems[idx] ? 'Show Less' : 'See More'}
-                                                <svg 
-                                                    xmlns="http://www.w3.org/2000/svg" 
-                                                    width="16" 
-                                                    height="16" 
-                                                    fill="currentColor" 
+                                                <svg
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                    width="16"
+                                                    height="16"
+                                                    fill="currentColor"
                                                     className={`transition-transform ${expandedItems[idx] ? 'rotate-180' : ''}`}
                                                     viewBox="0 0 16 16"
                                                 >
-                                                    <path d="M8 4a.5.5 0 0 1 .5.5v5.793l2.146-2.147a.5.5 0 0 1 .708.708l-3 3a.5.5 0 0 1-.708 0l-3-3a.5.5 0 1 1 .708-.708L7.5 10.293V4.5A.5.5 0 0 1 8 4z"/>
+                                                    <path d="M8 4a.5.5 0 0 1 .5.5v5.793l2.146-2.147a.5.5 0 0 1 .708.708l-3 3a.5.5 0 0 1-.708 0l-3-3a.5.5 0 1 1 .708-.708L7.5 10.293V4.5A.5.5 0 0 1 8 4z" />
                                                 </svg>
                                             </button>
                                         </div>
-                                        
+
                                         {/* Expanded Details */}
-                                        {expandedItems[idx] && (
-                                            <div className="mt-4 p-4 bg-gray-50 rounded-lg border border-gray-200 animate-fadeIn">
-                                                <h3 className="font-bold text-gray-800 mb-2">Additional Property Details</h3>
-                                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-                                                    <p><span className="font-semibold">Property Type:</span> {listing.type || "Semi-Detached Duplex"}</p>
-                                                    <p><span className="font-semibold">Year Built:</span> 2022</p>
-                                                    <p><span className="font-semibold">Total Area:</span> 250 sqm</p>
-                                                    <p><span className="font-semibold">Furnishing:</span> Partially Furnished</p>
-                                                    <p><span className="font-semibold">Available From:</span> Immediate</p>
-                                                    <p><span className="font-semibold">Lease Term:</span> 1 Year</p>
-                                                </div>
-                                                <div className="mt-3">
-                                                    <h4 className="font-semibold mb-1">Amenities:</h4>
-                                                    <div className="flex flex-wrap gap-2">
-                                                        {['Swimming Pool', 'Gym', '24/7 Security', 'Backup Power', 'Air Conditioning'].map((amenity, i) => (
-                                                            <span key={i} className="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">{amenity}</span>
-                                                        ))}
+                                        {expandedItems[idx] && listing.agent && (
+                                            <div className="mt-4 p-5 bg-white rounded-xl border border-emerald-100 shadow-sm animate-fadeIn">
+                                                <div className="flex items-center gap-4">
+                                                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-500 to-teal-500 text-white flex items-center justify-center text-lg font-bold">
+                                                        {(listing.agent.name || 'A').slice(0, 1).toUpperCase()}
                                                     </div>
+                                                    <div className="flex-1">
+                                                        <h3 className="font-semibold text-gray-900">Agent Information</h3>
+                                                        <p className="text-xs text-gray-500">Contact the agent for more details</p>
+                                                    </div>
+                                                </div>
+                                                <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+                                                    <div className="p-3 rounded-lg bg-gray-50 border border-gray-200">
+                                                        <p className="text-gray-500">Name</p>
+                                                        <p className="font-medium text-gray-800">{listing.agent.name || 'N/A'}</p>
+                                                    </div>
+                                                    <div className="p-3 rounded-lg bg-gray-50 border border-gray-200">
+                                                        <p className="text-gray-500">Phone</p>
+                                                        <a href={`tel:${listing.agent.phone || ''}`} className="font-medium text-emerald-700 hover:underline">
+                                                            {listing.agent.phone || 'N/A'}
+                                                        </a>
+                                                    </div>
+                                                    <div className="p-3 rounded-lg bg-gray-50 border border-gray-200">
+                                                        <p className="text-gray-500">Email</p>
+                                                        <a href={`mailto:${listing.agent.email || ''}`} className="font-medium text-emerald-700 hover:underline break-all">
+                                                            {listing.agent.email || 'N/A'}
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                                <div className="mt-4 flex gap-3">
+                                                    <a href={`tel:${listing.agent.phone || ''}`} className="px-4 py-2 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 text-sm">Call</a>
+                                                    <a href={`mailto:${listing.agent.email || ''}`} className="px-4 py-2 rounded-lg border border-emerald-300 text-emerald-700 hover:bg-emerald-50 text-sm">Email</a>
                                                 </div>
                                             </div>
                                         )}
@@ -215,9 +239,9 @@ export default function ListPage() {
                     ))
                 ) : (
                     <div className="text-center py-10 bg-white rounded-xl shadow-md max-w-4xl mx-auto">
-                        <img 
-                            src="/images/listsearch.svg" 
-                            alt="No listings" 
+                        <img
+                            src="/images/listsearch.svg"
+                            alt="No listings"
                             className="w-32 h-32 mx-auto mb-4 opacity-70"
                         />
                         <h3 className="text-xl font-semibold text-gray-700 mb-2">No Listings Yet</h3>
@@ -225,10 +249,10 @@ export default function ListPage() {
                         <p className="text-gray-500 mb-6">Click the button below to add your first listing!</p>
                     </div>
                 )}
-                
+
                 {/* Add New Listing Button */}
                 <div className="flex justify-center mt-8 mb-4">
-                    <Link 
+                    <Link
                         to="/propertylisting"
                         className="bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-lg shadow-md flex items-center gap-2 transition-all transform hover:scale-105"
                     >
