@@ -24,6 +24,8 @@ import PropertyForm from "./components/properlisting";
 import SavedHousesDashboard from "./components/clientdashboard";
 import AdminDashboard from "./components/admindashboard";
 import CreateAccount from "./components/signup";
+import PropertyDetails from "./components/propertydeatils";
+// Removed duplicate/incorrect import of clientsdashboard
 
 export default function App() {
   return (
@@ -84,6 +86,7 @@ export default function App() {
         </div>
       } />
       <Route path="/statisticsoverview" element={<StatisticsOverview />} />
+      <Route path="/propertydetails" element={<PropertyDetails />} />
 
     </Routes>
   );

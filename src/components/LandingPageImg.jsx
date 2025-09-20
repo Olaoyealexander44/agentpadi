@@ -37,7 +37,7 @@ function Header() {
 
         {/* Nav (hidden on mobile) */}
         <nav className="hidden md:flex gap-8">
-          {["Home", "About Us", "Properties", "Services", "Contact"].map((item) => (
+          {["Home", "About Us", "Properties"].map((item) => (
             <a key={item} href={`#${item.toLowerCase().replace(" ", "")}`} className="text-gray-200 font-medium hover:text-green-500 transition">
               {item}
             </a>
@@ -62,7 +62,7 @@ function Header() {
         {/* Mobile Menu */}
         {open && (
           <div className="absolute top-16 left-0 w-full bg-[#001119] flex flex-col gap-4 p-4 md:hidden">
-            {["Home", "About Us", "Properties", "Services", "Contact"].map((item) => (
+            {["Home", "About Us", "Properties"].map((item) => (
               <a key={item} href={`#${item.toLowerCase().replace(" ", "")}`} className="text-gray-200 font-medium hover:text-green-500 transition">
                 {item}
               </a>

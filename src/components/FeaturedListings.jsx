@@ -1,7 +1,8 @@
 // src/components/FeaturedListings.jsx
-import { useRef } from "react";
+import { useRef, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import PropertyCard from "./PropertyCard";
+import { useNavigate } from "react-router-dom";
 
 // Import images from src/assets
 import duplexImg from "../assets/duplex.svg";
@@ -10,45 +11,61 @@ import house2Img from "../assets/house2.svg";
 
 export default function FeaturedListings() {
   const scrollRef = useRef(null);
+  const navigate = useNavigate();
+  const [listings, setListings] = useState([]);
 
-  const listings = [
-    {
-      img: duplexImg,
-      title: "Duplex",
-      rating: "4.5",
-      location: "Ibadan, Nigeria",
-      reviews: "1,000 reviews",
-      features: ["4 Bedroom", "4 Bathroom", "Garage available"],
-      price: "₦800,000 / year",
-    },
-    {
-      img: miniflatImg,
-      title: "Mini Flat",
-      rating: "4.5",
-      location: "Oshomogbo, Nigeria",
-      reviews: "980 reviews",
-      features: ["2 Bedroom", "2 Bathroom", "Garage available"],
-      price: "₦600,000 / year",
-    },
-    {
-      img: house2Img,
-      title: "Room Self",
-      rating: "4.2",
-      location: "Lagos Island, Nigeria",
-      reviews: "1,080 reviews",
-      features: ["Main Room", "1 Bathroom", "No Garage"],
-      price: "₦300,000 / year",
-    },
-    {
-      img: duplexImg,
-      title: "Luxury Duplex",
-      rating: "4.8",
-      location: "Abuja, Nigeria",
-      reviews: "2,300 reviews",
-      features: ["5 Bedroom", "5 Bathroom", "Garage available"],
-      price: "₦1,200,000 / year",
-    },
-  ];
+  // Load dynamic listings from localStorage, fallback to defaults
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("propertyListings");
+      const parsed = saved ? JSON.parse(saved) : [];
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        setListings(parsed);
+      } else {
+        // Fallback demo data
+        setListings([
+          {
+            image: duplexImg,
+            type: "Duplex",
+            location: "Ibadan, Nigeria",
+            bedrooms: 4,
+            bathrooms: 4,
+            toilets: 4,
+            parking: 2,
+            category: "for rent",
+            price: "800000",
+            description: "Experience luxury living in this spacious 4-bedroom duplex located in a peaceful, well-secured neighborhood in Ibadan. Features include modern kitchen with granite countertops, spacious living areas with high ceilings, master bedroom with walk-in closet, and private parking for 2 vehicles. The property offers excellent ventilation, 24/7 security, and is close to shopping centers, schools, and hospitals. Perfect for families seeking comfort and tranquility.",
+          },
+          {
+            image: miniflatImg,
+            type: "Mini Flat",
+            location: "Oshomogbo, Nigeria",
+            bedrooms: 2,
+            bathrooms: 2,
+            toilets: 2,
+            parking: 1,
+            category: "for rent",
+            price: "600000",
+            description: "Discover this charming 2-bedroom mini flat designed for modern living in Oshomogbo. The property features an open-plan living area, fully fitted kitchen with modern appliances, two well-ventilated bedrooms with built-in wardrobes, and two bathrooms with contemporary fixtures. Located in a quiet residential area with easy access to public transportation, markets, and recreational facilities. Ideal for small families or young professionals.",
+          },
+          {
+            image: house2Img,
+            type: "Room Self",
+            location: "Lagos Island, Nigeria",
+            bedrooms: 1,
+            bathrooms: 1,
+            toilets: 1,
+            parking: 0,
+            category: "for rent",
+            price: "300000",
+            description: "Affordable self-contained studio apartment in the heart of Lagos Island. This compact yet functional space features a combined living/sleeping area, kitchenette with essential appliances, private bathroom, and excellent natural lighting. Located within walking distance to major business districts, banks, and transportation hubs. Perfect for young professionals, students, or anyone seeking budget-friendly accommodation in a prime location.",
+          },
+        ]);
+      }
+    } catch (_) {
+      // If parsing fails, keep default fallback above
+    }
+  }, []);
 
   // Function to scroll left/right
   const scroll = (direction) => {
@@ -64,44 +81,96 @@ export default function FeaturedListings() {
   };
 
   return (
-    <section className="bg-[#001119] text-white py-12 px-4 sm:px-6 mt-24 sm:mt-32">
-      {/* Section Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-center mb-8 mr-8 gap-6 sm:gap-0">
-        <div className="flex flex-col sm:flex-row items-center gap-4">
-          <div className="w-1 h-12 bg-gradient-to-b from-[#4DAA57] to-[#2d7a3a] rounded-full"></div>
-          <div>
-            <h1 className="text-3xl sm:text-4xl font-bold text-white mb-2">Featured Listings</h1>
+    <section className="bg-[#001119] text-white mt-8 sm:mt-12 lg:mt-16">
+      <div className="max-w-7xl mx-auto px-4">
+        {/* Section Header */}
+        <div className="flex flex-col sm:flex-row justify-between items-center mb-3 sm:mb-4 gap-2 sm:gap-3">
+        <div className="flex flex-col sm:flex-row items-center gap-2">
+          <div className="w-1 h-8 sm:h-10 bg-gradient-to-b from-[#4DAA57] to-[#2d7a3a] rounded-full"></div>
+          <div className="text-center sm:text-left">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">Featured Listings</h1>
             <p className="text-gray-300 text-sm sm:text-base">Discover your perfect home from our curated collection</p>
           </div>
         </div>
-        <div className="flex gap-3">
+        <div className="flex gap-2 sm:gap-3">
           <button
             aria-label="Scroll left"
-            className="group p-3 rounded-full bg-white/10 hover:bg-white/20 transition-all duration-300 hover:scale-110 shadow-lg hover:shadow-xl"
+            className="group p-2 sm:p-3 rounded-full bg-white/10 hover:bg-white/20 transition-all duration-300 hover:scale-110 shadow-lg hover:shadow-xl"
             onClick={() => scroll("left")}
           >
-            <ChevronLeft className="w-6 h-6 text-white group-hover:text-[#4DAA57] transition-colors" />
+            <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 text-white group-hover:text-[#4DAA57] transition-colors" />
           </button>
           <button
             aria-label="Scroll right"
-            className="group p-3 rounded-full bg-white/10 hover:bg-white/20 transition-all duration-300 hover:scale-110 shadow-lg hover:shadow-xl"
+            className="group p-2 sm:p-3 rounded-full bg-white/10 hover:bg-white/20 transition-all duration-300 hover:scale-110 shadow-lg hover:shadow-xl"
             onClick={() => scroll("right")}
           >
-            <ChevronRight className="w-6 h-6 text-white group-hover:text-[#4DAA57] transition-colors" />
+            <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 text-white group-hover:text-[#4DAA57] transition-colors" />
           </button>
         </div>
       </div>
 
-      {/* Property Cards Carousel */}
-      <div
-        ref={scrollRef}
-        className="flex gap-6 overflow-x-auto scroll-smooth no-scrollbar"
-      >
-        {listings.map((listing, idx) => (
-          <div key={idx} className="min-w-[280px] sm:min-w-[320px] lg:min-w-[360px] flex-shrink-0">
-            <PropertyCard {...listing} />
+        {/* Property Cards Carousel */}
+        <div className="relative">
+          <div ref={scrollRef} className="flex gap-3 sm:gap-4 lg:gap-6 overflow-x-auto scroll-smooth no-scrollbar pb-2">
+            {listings.map((l, idx) => {
+              const features = [];
+              if (l.bedrooms) features.push(`${l.bedrooms} Bedroom${Number(l.bedrooms) > 1 ? 's' : ''}`);
+              if (l.bathrooms) features.push(`${l.bathrooms} Bathroom${Number(l.bathrooms) > 1 ? 's' : ''}`);
+              if (l.toilets) features.push(`${l.toilets} Toilet${Number(l.toilets) > 1 ? 's' : ''}`);
+              if (l.parking !== undefined && l.parking !== "") features.push(`${l.parking} Parking`);
+              return (
+                <div key={idx} className="min-w-[280px] sm:min-w-[320px] lg:min-w-[360px] flex-shrink-0">
+                <PropertyCard
+                  img={l.image || duplexImg}
+                  title={l.type || "Property"}
+                  location={l.location || "Nigeria"}
+                  features={features}
+                  category={l.category}
+                  price={l.price ? `₦${l.price}` : undefined}
+                  description={l.description}
+                  views={l.views}
+                  rating={l.rating}
+                  onClick={() => {
+                    // Increment view count
+                    const savedListings = localStorage.getItem('propertyListings');
+                    if (savedListings) {
+                      try {
+                        const listings = JSON.parse(savedListings);
+                        // Find the property by matching key properties
+                        const propertyIndex = listings.findIndex(listing => 
+                          listing.type === l.type && 
+                          listing.location === l.location && 
+                          listing.price === l.price &&
+                          listing.description === l.description
+                        );
+                        
+                        if (propertyIndex !== -1) {
+                          // Increment views count
+                          listings[propertyIndex].views = (listings[propertyIndex].views || 0) + 1;
+                          
+                          // Update localStorage
+                          localStorage.setItem('propertyListings', JSON.stringify(listings));
+                          
+                          // Dispatch event to notify admin dashboard
+                          window.dispatchEvent(new Event('propertyListingsUpdated'));
+                          
+                          console.log(`Property view count updated: ${listings[propertyIndex].views}`);
+                        }
+                      } catch (error) {
+                        console.error('Error updating view count:', error);
+                      }
+                    }
+                    
+                    // Navigate to property details
+                    navigate('/propertydetails', { state: { ...l } });
+                  }}
+                />
+                </div>
+              );
+            })}
           </div>
-        ))}
+        </div>
       </div>
     </section>
   );

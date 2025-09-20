@@ -16,6 +16,21 @@ const PropertyForm = () => {
   const [selectedLocation, setSelectedLocation] = useState("");
   const [otherLocation, setOtherLocation] = useState("");
   const [description, setDescription] = useState("");
+  
+  // Function to count words in description
+  const getWordCount = (text) => {
+    return text.trim().split(/\s+/).filter(word => word.length > 0).length;
+  };
+
+  // Handle description change with word limit
+  const handleDescriptionChange = (e) => {
+    const text = e.target.value;
+    const wordCount = getWordCount(text);
+    
+    if (wordCount <= 250) {
+      setDescription(text);
+    }
+  };
   const [agentName, setAgentName] = useState("");
   const [agentPhone, setAgentPhone] = useState("");
   const [agentEmail, setAgentEmail] = useState("");
@@ -86,9 +101,11 @@ const PropertyForm = () => {
             </button>
             <div className="flex-1">
               <h1 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
-                List Your Property
+                {editIndex !== null ? 'Edit Property' : 'List Your Property'}
               </h1>
-              <p className="text-sm text-gray-600 mt-1">Create a stunning property listing</p>
+              <p className="text-sm text-gray-600 mt-1">
+                {editIndex !== null ? 'Update your property listing details' : 'Create a stunning property listing'}
+              </p>
             </div>
             <div className="hidden sm:flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 text-white">
               🏠
@@ -238,15 +255,26 @@ const PropertyForm = () => {
 
           {/* Description */}
           <section className="bg-white rounded-2xl shadow-lg border border-emerald-100 p-6">
-            <h3 className="text-lg font-semibold text-gray-800">Property Description</h3>
-            <p className="mt-1 text-gray-500 text-sm">Enter property description (max 250 words)</p>
+            <div className="flex justify-between items-center">
+              <h3 className="text-lg font-semibold text-gray-800">Property Description</h3>
+              <span className={`text-sm font-medium ${getWordCount(description) > 240 ? 'text-red-500' : 'text-gray-500'}`}>
+                {getWordCount(description)}/250 words
+              </span>
+            </div>
+            <p className="mt-1 text-gray-500 text-sm">
+              Provide a detailed description of your property including key features, amenities, and location benefits (max 250 words)
+            </p>
             <textarea
-              placeholder="Type your description here..."
-              maxLength={2000}
+              placeholder="Describe your property in detail. Include features like modern kitchen, spacious rooms, parking availability, security, nearby amenities, and what makes this property special..."
               value={description}
-              onChange={(e) => setDescription(e.target.value)}
+              onChange={handleDescriptionChange}
               className="w-full mt-3 p-4 rounded-xl border border-emerald-200 text-gray-900 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 shadow-sm min-h-[140px]"
             />
+            {getWordCount(description) > 240 && (
+              <p className="text-red-500 text-xs mt-1">
+                You're approaching the 250-word limit. Consider condensing your description.
+              </p>
+            )}
           </section>
 
           {/* Uploads */}

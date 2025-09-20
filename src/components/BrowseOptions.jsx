@@ -1,4 +1,5 @@
 // src/components/BrowseOptions.jsx
+import { useNavigate } from "react-router-dom";
 
 // Import images from src/assets
 import apartmentImg from "../assets/apartment.jpg";
@@ -9,30 +10,39 @@ import bungalowImg from "../assets/bungalow.jpg";
 import officeImg from "../assets/office.webp";
 
 export default function BrowseOptions() {
+  const navigate = useNavigate();
   const options = [
     {
       img: apartmentImg,
       title: "Apartments",
+      typeValue: "Apartment",
     },
     {
       img: duplexImg,
       title: "Duplexes",
+      typeValue: "Duplex",
     },
     {
       img: miniflatImg,
       title: "Mini Flats",
+      typeValue: "miniflat",
     },
     {
       img: house2Img,
       title: "Self-Contained",
+      // Map to the current value used in properlisting select
+      typeValue: "self-conatined",
     },
     {
       img: bungalowImg,
       title: "Bungalows",
+      // Map to the current value used in properlisting select
+      typeValue: "baungalow",
     },
     {
       img: officeImg,
       title: "Offices",
+      typeValue: "Office",
     },
   ];
 
@@ -46,7 +56,8 @@ export default function BrowseOptions() {
         {options.map((opt, idx) => (
           <div
             key={idx}
-            className="bg-green-700 rounded-lg p-4 text-center w-full sm:w-60 shadow-md hover:scale-105 transition"
+            onClick={() => navigate('/listpage', { state: { filterType: opt.typeValue } })}
+            className="bg-green-700 rounded-lg p-4 text-center w-full sm:w-60 shadow-md hover:scale-105 transition cursor-pointer"
           >
             <img
               src={opt.img}
