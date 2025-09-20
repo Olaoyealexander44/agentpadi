@@ -25,11 +25,12 @@ import SavedHousesDashboard from "./components/clientdashboard";
 import AdminDashboard from "./components/admindashboard";
 import CreateAccount from "./components/signup";
 import PropertyDetails from "./components/propertydeatils";
-// Removed duplicate/incorrect import of clientsdashboard
+import SearchResults, { SearchProvider } from "./components/searchcontext";
 
 export default function App() {
   return (
-    <Routes>
+    <SearchProvider>
+      <Routes>
       <Route path="/" element={
         <div>
           <Header />
@@ -56,6 +57,7 @@ export default function App() {
       <Route path="/propertylisting" element={<PropertyForm />} />
       <Route path="/clientdashboard" element={<SavedHousesDashboard />} />
       <Route path="/admindashboard" element={<AdminDashboard />} />
+        <Route path="/searchcontext" element={<SearchResults />} />
       <Route path="/listpage" element={
         <div>
           <ListPage />
@@ -88,6 +90,7 @@ export default function App() {
       <Route path="/statisticsoverview" element={<StatisticsOverview />} />
       <Route path="/propertydetails" element={<PropertyDetails />} />
 
-    </Routes>
+      </Routes>
+    </SearchProvider>
   );
 }

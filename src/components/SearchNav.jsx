@@ -1,45 +1,61 @@
-import { useState } from 'react';
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useSearch } from "./searchcontext";
 
 export default function SearchNav() {
-  const [location, setLocation] = useState('');
-  const [housingType, setHousingType] = useState('');
-  const [propertyCategory, setPropertyCategory] = useState('');
+  const [selectedLocation, setSelectedLocation] = useState("");
+  const [selectedHousingType, setSelectedHousingType] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("");
+  
+  const navigate = useNavigate();
+  const { updateSearchFilters, performSearch } = useSearch();
 
   const handleSearch = () => {
-    console.log('Search filters:', { location, housingType, propertyCategory });
-    // Add search functionality here
+    // Update search filters in context
+    const filters = {
+      location: selectedLocation,
+      type: selectedHousingType,
+      category: selectedCategory
+    };
+    
+    updateSearchFilters(filters);
+    performSearch(filters);
+    
+    // Navigate to search results page
+    navigate('/searchcontext');
   };
 
   return (
     <nav className="relative flex flex-col sm:flex-row justify-between items-center gap-4 sm:gap-2 w-11/12 sm:w-4/5 mx-auto mt-10 sm:mt-50 px-4 sm:px-6 py-4 bg-gray-200 border-2 border-green-500 rounded-2xl shadow-md">
-      
       {/* Location Dropdown */}
-      <div className="flex items-center gap-2 min-w-0 flex-1">
-        <img src="/images/location icon.svg" alt="Location" className="w-5 h-5 flex-shrink-0" />
+      <div className="flex items-center gap-2 relative">
+        <img src="/images/location icon.svg" alt="Location" className="w-5 h-5" />
         <select
-          value={location}
-          onChange={(e) => setLocation(e.target.value)}
-          className="flex-1 bg-transparent text-gray-800 font-medium focus:outline-none focus:text-green-600 cursor-pointer min-w-0"
+          value={selectedLocation}
+          onChange={(e) => setSelectedLocation(e.target.value)}
+          className="appearance-none bg-transparent text-gray-800 font-medium hover:text-green-600 transition focus:outline-none cursor-pointer pr-6"
         >
-          <option value="">Location</option>
+          <option value="" disabled>Location</option>
           <option value="lagos Nigeria">Lagos Nigeria</option>
           <option value="Ogbomosho Nigeria">Ogbomosho Nigeria</option>
           <option value="Ibadan Nigeria">Ibadan Nigeria</option>
           <option value="Abuja Nigeria">Abuja Nigeria</option>
           <option value="others">Others</option>
         </select>
-        <img src="/images/ARROW1.svg" alt="arrow" className="w-4 h-4 hidden sm:inline flex-shrink-0" />
+        <svg className="w-4 h-4 absolute right-0 pointer-events-none text-gray-700" fill="currentColor" viewBox="0 0 20 20">
+          <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
+        </svg>
       </div>
 
       {/* Housing Type Dropdown */}
-      <div className="flex items-center gap-2 min-w-0 flex-1">
-        <img src="/images/Search icon.svg" alt="Housing type" className="w-5 h-5 flex-shrink-0" />
+      <div className="flex items-center gap-2 relative">
+        <img src="/images/Search icon.svg" alt="Housing type" className="w-5 h-5" />
         <select
-          value={housingType}
-          onChange={(e) => setHousingType(e.target.value)}
-          className="flex-1 bg-transparent text-gray-800 font-medium focus:outline-none focus:text-green-600 cursor-pointer min-w-0"
+          value={selectedHousingType}
+          onChange={(e) => setSelectedHousingType(e.target.value)}
+          className="appearance-none bg-transparent text-gray-800 font-medium hover:text-green-600 transition focus:outline-none cursor-pointer pr-6"
         >
-          <option value="">Housing type</option>
+          <option value="" disabled>Housing type</option>
           <option value="Duplex">Duplex</option>
           <option value="Apartment">Apartment</option>
           <option value="Office">Office</option>
@@ -47,28 +63,32 @@ export default function SearchNav() {
           <option value="baungalow">Bungalow</option>
           <option value="self-conatined">Self-contained</option>
         </select>
-        <img src="/images/ARROW1.svg" alt="arrow" className="w-4 h-4 hidden sm:inline flex-shrink-0" />
+        <svg className="w-4 h-4 absolute right-0 pointer-events-none text-gray-700" fill="currentColor" viewBox="0 0 20 20">
+          <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
+        </svg>
       </div>
 
       {/* Property Category Dropdown */}
-      <div className="flex items-center gap-2 min-w-0 flex-1">
-        <img src="/images/Price range Icon.svg" alt="Property Category" className="w-5 h-5 flex-shrink-0" />
+      <div className="flex items-center gap-2 relative">
+        <img src="/images/Price range Icon.svg" alt="Property Category" className="w-5 h-5" />
         <select
-          value={propertyCategory}
-          onChange={(e) => setPropertyCategory(e.target.value)}
-          className="flex-1 bg-transparent text-gray-800 font-medium focus:outline-none focus:text-green-600 cursor-pointer min-w-0"
+          value={selectedCategory}
+          onChange={(e) => setSelectedCategory(e.target.value)}
+          className="appearance-none bg-transparent text-gray-800 font-medium hover:text-green-600 transition focus:outline-none cursor-pointer pr-6"
         >
-          <option value="">Property Category</option>
+          <option value="" disabled>Property Category</option>
           <option value="for rent">For Rent</option>
           <option value="for selling">For Selling</option>
         </select>
-        <img src="/images/ARROW1.svg" alt="arrow" className="w-4 h-4 hidden sm:inline flex-shrink-0" />
+        <svg className="w-4 h-4 absolute right-0 pointer-events-none text-gray-700" fill="currentColor" viewBox="0 0 20 20">
+          <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
+        </svg>
       </div>
 
       {/* Search Button */}
-      <button 
+      <button
         onClick={handleSearch}
-        className="p-2 rounded-full text-green-500 hover:bg-green-50 transition-colors flex-shrink-0"
+        className="p-2 rounded-full text-green-500 hover:bg-green-100 transition-colors"
       >
         <img src="/images/Search icon.svg" alt="Search" className="w-6 h-6 bg-white rounded" />
       </button>

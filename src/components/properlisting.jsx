@@ -16,7 +16,7 @@ const PropertyForm = () => {
   const [selectedLocation, setSelectedLocation] = useState("");
   const [otherLocation, setOtherLocation] = useState("");
   const [description, setDescription] = useState("");
-  
+
   // Function to count words in description
   const getWordCount = (text) => {
     return text.trim().split(/\s+/).filter(word => word.length > 0).length;
@@ -26,7 +26,7 @@ const PropertyForm = () => {
   const handleDescriptionChange = (e) => {
     const text = e.target.value;
     const wordCount = getWordCount(text);
-    
+
     if (wordCount <= 250) {
       setDescription(text);
     }
