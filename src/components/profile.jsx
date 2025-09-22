@@ -1,6 +1,16 @@
 import React from "react";
+import { useAuth } from "./context/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 const ProfileDashboard = () => {
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleSignOut = () => {
+    logout();
+    navigate("/", { replace: true });
+  };
+
   return (
     <div className="min-h-screen bg-gray-100 font-sans">
       {/* Header */}
@@ -97,9 +107,12 @@ const ProfileDashboard = () => {
 
       {/* Sign Out */}
       <div className="text-center my-6">
-        <button className="bg-[#FFC73C] text-white px-6 py-3 rounded-lg text-lg hover:bg-red-600 transition">
+            {/* Sign Out */}
+            <div className="text-center my-6">
+        <button onClick={handleSignOut} type="button" className="bg-[#FFC73C] text-white px-6 py-3 rounded-lg text-lg hover:bg-red-600 transition">
           Sign Out
         </button>
+      </div>
       </div>
     </div>
   );

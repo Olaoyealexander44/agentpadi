@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "./context/AuthContext";
 
 export default function SignIn() {
   const [formData, setFormData] = useState({
@@ -10,6 +11,10 @@ export default function SignIn() {
   const [errors, setErrors] = useState({});
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { login } = useAuth();
+  const from = location.state?.from?.pathname || null;
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -51,10 +56,22 @@ export default function SignIn() {
     if (Object.keys(newErrors).length === 0) {
       setIsLoading(true);
       try {
-        // Form is valid, proceed with submission
-        console.log('Form submitted:', formData);
-        // Add your sign-in logic here
-        await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate API call
+        // Simulate auth API call
+        await new Promise(resolve => setTimeout(resolve, 800));
+
+        // Replace with real API response
+        const role = /admin/i.test(formData.email) ? 'admin' : 'client';
+        const mockUser = {
+          id: Date.now().toString(),
+          email: formData.email,
+          name: formData.email.split("@")[0],
+          role
+        };
+
+        login(mockUser);
+
+        const roleDefault = role === 'admin' ? '/admindashboard' : '/clientdashboard';
+        navigate(from || roleDefault, { replace: true });
       } catch (error) {
         console.error('Sign in error:', error);
       } finally {
