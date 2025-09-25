@@ -81,15 +81,15 @@ export default function FeaturedListings() {
   };
 
   return (
-    <section className="bg-[#001119] text-white mt-8 sm:mt-12 lg:mt-16">
-      <div className="max-w-7xl mx-auto px-4">
+    <section className="bg-[#001119] text-white mt-6 sm:mt-8 lg:mt-12 xl:mt-16">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6">
         {/* Section Header */}
-        <div className="flex flex-col sm:flex-row justify-between items-center mb-3 sm:mb-4 gap-2 sm:gap-3">
-          <div className="flex flex-col sm:flex-row items-center gap-2">
-            <div className="w-1 h-8 sm:h-10 bg-gradient-to-b from-[#4DAA57] to-[#2d7a3a] rounded-full"></div>
+        <div className="flex flex-col sm:flex-row justify-between items-center mb-4 sm:mb-6 lg:mb-8 gap-3 sm:gap-4 pt-6 sm:pt-8">
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3">
+            <div className="w-1 h-6 sm:h-8 lg:h-10 bg-gradient-to-b from-[#4DAA57] to-[#2d7a3a] rounded-full"></div>
             <div className="text-center sm:text-left">
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">Featured Listings</h1>
-              <p className="text-gray-300 text-sm sm:text-base">Discover your perfect home from our curated collection</p>
+              <h1 className="text-xl sm:text-2xl lg:text-3xl xl:text-4xl font-bold text-white">Featured Listings</h1>
+              <p className="text-gray-300 text-xs sm:text-sm lg:text-base mt-1">Discover your perfect home from our curated collection</p>
             </div>
           </div>
           <div className="flex gap-2 sm:gap-3">
@@ -98,21 +98,21 @@ export default function FeaturedListings() {
               className="group p-2 sm:p-3 rounded-full bg-white/10 hover:bg-white/20 transition-all duration-300 hover:scale-110 shadow-lg hover:shadow-xl"
               onClick={() => scroll("left")}
             >
-              <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 text-white group-hover:text-[#4DAA57] transition-colors" />
+              <ChevronLeft className="w-4 sm:w-5 lg:w-6 h-4 sm:h-5 lg:h-6 text-white group-hover:text-[#4DAA57] transition-colors" />
             </button>
             <button
               aria-label="Scroll right"
               className="group p-2 sm:p-3 rounded-full bg-white/10 hover:bg-white/20 transition-all duration-300 hover:scale-110 shadow-lg hover:shadow-xl"
               onClick={() => scroll("right")}
             >
-              <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 text-white group-hover:text-[#4DAA57] transition-colors" />
+              <ChevronRight className="w-4 sm:w-5 lg:w-6 h-4 sm:h-5 lg:h-6 text-white group-hover:text-[#4DAA57] transition-colors" />
             </button>
           </div>
         </div>
 
         {/* Property Cards Carousel */}
-        <div className="relative">
-          <div ref={scrollRef} className="flex gap-3 sm:gap-4 lg:gap-6 overflow-x-auto scroll-smooth no-scrollbar pb-2">
+        <div className="relative pb-6 sm:pb-8">
+          <div ref={scrollRef} className="flex gap-3 sm:gap-4 lg:gap-6 overflow-x-auto scroll-smooth no-scrollbar pb-4">
             {listings.map((l, idx) => {
               const features = [];
               if (l.bedrooms) features.push(`${l.bedrooms} Bedroom${Number(l.bedrooms) > 1 ? 's' : ''}`);
@@ -120,7 +120,7 @@ export default function FeaturedListings() {
               if (l.toilets) features.push(`${l.toilets} Toilet${Number(l.toilets) > 1 ? 's' : ''}`);
               if (l.parking !== undefined && l.parking !== "") features.push(`${l.parking} Parking`);
               return (
-                <div key={idx} className="min-w-[280px] sm:min-w-[320px] lg:min-w-[360px] flex-shrink-0">
+                <div key={idx} className="min-w-[260px] sm:min-w-[300px] md:min-w-[320px] lg:min-w-[360px] xl:min-w-[380px] flex-shrink-0">
                   <PropertyCard
                     img={l.image || duplexImg}
                     title={l.type || "Property"}
